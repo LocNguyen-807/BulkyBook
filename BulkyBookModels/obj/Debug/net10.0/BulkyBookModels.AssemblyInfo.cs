@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("BulkyBookModels")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+81f9e73e99348562eac6cd7a00f22a8e82b08ca4")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+cc1d7dae381a0428aeeedd5c7551d2001a13b769")]
 [assembly: System.Reflection.AssemblyProductAttribute("BulkyBookModels")]
 [assembly: System.Reflection.AssemblyTitleAttribute("BulkyBookModels")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

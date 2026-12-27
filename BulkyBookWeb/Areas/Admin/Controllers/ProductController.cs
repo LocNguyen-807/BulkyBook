@@ -19,11 +19,12 @@ namespace BulkyBookWeb.Areas.Admin.Controllers
         private readonly IProductService _productService;
         private readonly ICategoryService _categoryService;
         private readonly IWebHostEnvironment _webHostEnvironment;
-
+        private readonly ILogger<ProductController> _logger;
         private readonly IImageStorageService _imageStorageService;
 
-        public ProductController(IProductService productService, ICategoryService categoryService, IWebHostEnvironment webHostEnvironment, IImageStorageService imageStorageService)
+        public ProductController(ILogger<ProductController> logger, IProductService productService, ICategoryService categoryService, IWebHostEnvironment webHostEnvironment, IImageStorageService imageStorageService)
         {
+            _logger = logger;
             _productService = productService;
             _categoryService = categoryService;
             _webHostEnvironment = webHostEnvironment;
@@ -64,83 +65,202 @@ namespace BulkyBookWeb.Areas.Admin.Controllers
 
         }
 
+
         [HttpPost]
         [ValidateAntiForgeryToken]
         [ActionName("Upsert")]
-        public async Task<IActionResult> UpsertPOST(ProductVM productVM, IFormFile? file)
+        public async Task<IActionResult> UpsertPOST(
+            ProductVM productVM,
+            IFormFile? file)
         {
+            _logger.LogInformation(
+                "========== UPSERT PRODUCT STARTED ==========");
+
+            // 1. Check incoming model
             if (productVM?.Product == null)
             {
+                _logger.LogWarning(
+                    "Upsert failed: ProductVM or Product is null.");
+
                 return BadRequest();
             }
 
-            // 1. Validate model
+            int productId = productVM.Product.Id;
+
+            bool isCreate = productId == 0;
+
+            _logger.LogInformation(
+                "Operation: {Operation}, ProductId: {ProductId}",
+                isCreate ? "CREATE" : "UPDATE",
+                productId);
+
+            _logger.LogInformation(
+                "Incoming product: Title={Title}, CategoryId={CategoryId}, HasFile={HasFile}, FileSize={FileSize}",
+                productVM.Product.Title,
+                productVM.Product.CategoryId,
+                file != null && file.Length > 0,
+                file?.Length ?? 0);
+
+            // 2. Validate ModelState
             if (!ModelState.IsValid)
             {
+                _logger.LogWarning(
+                    "ModelState is INVALID. ProductId: {ProductId}",
+                    productId);
+
+                foreach (var entry in ModelState)
+                {
+                    foreach (var error in entry.Value.Errors)
+                    {
+                        _logger.LogWarning(
+                            "ModelState Error - Field: {Field}, Error: {Error}",
+                            entry.Key,
+                            !string.IsNullOrWhiteSpace(error.ErrorMessage)
+                                ? error.ErrorMessage
+                                : error.Exception?.Message);
+                    }
+                }
+
                 await PopulateCategoryListAsync(productVM);
+
                 return View(productVM);
             }
 
-            bool isCreate = productVM.Product.Id == 0;
+            _logger.LogInformation(
+                "ModelState is VALID.");
+
             string? oldImageUrl = null;
-            Product? existingProduct = null;
-
-            if (!isCreate)
-            {
-                // Lấy bản ghi thật từ DB để giữ ImageUrl gốc và tránh ghi đè nhầm dữ liệu
-                existingProduct = await _productService.GetProductByIdAsync(productVM.Product.Id);
-                if (existingProduct == null)
-                {
-                    return NotFound();
-                }
-
-                oldImageUrl = existingProduct.ImageUrl;
-            }
-
             string? newImageUrl = null;
+
             bool databaseSaved = false;
 
             try
             {
-                // 2. Upload ảnh mới (nếu có)
+                // 3. Retrieve existing product when updating
+                if (!isCreate)
+                {
+                    _logger.LogInformation(
+                        "Retrieving existing product. ProductId: {ProductId}",
+                        productId);
+
+                    var existingProduct =
+                        await _productService.GetProductByIdAsync(productId);
+
+                    if (existingProduct == null)
+                    {
+                        _logger.LogWarning(
+                            "Product not found. ProductId: {ProductId}",
+                            productId);
+
+                        return NotFound();
+                    }
+
+                    oldImageUrl = existingProduct.ImageUrl;
+
+                    _logger.LogInformation(
+                        "Existing product retrieved successfully. ProductId: {ProductId}, OldImageUrl: {OldImageUrl}",
+                        productId,
+                        oldImageUrl);
+                }
+
+                // 4. Upload new image if provided
                 if (file != null && file.Length > 0)
                 {
-                    newImageUrl = await _imageStorageService.UploadAsync(file);
+                    _logger.LogInformation(
+                        "Uploading new image to Neon Storage. FileName: {FileName}, Size: {FileSize}",
+                        Path.GetFileName(file.FileName),
+                        file.Length);
+
+                    newImageUrl =
+                        await _imageStorageService.UploadAsync(file);
+
                     productVM.Product.ImageUrl = newImageUrl;
+
+                    _logger.LogInformation(
+                        "Image uploaded successfully. ImageUrl: {ImageUrl}",
+                        newImageUrl);
                 }
                 else if (!isCreate)
                 {
-                    // Không chọn file mới -> giữ nguyên ảnh cũ trong DB
+                    // Keep the original image when no new file is uploaded
                     productVM.Product.ImageUrl = oldImageUrl;
+
+                    _logger.LogInformation(
+                        "No new image uploaded. Keeping existing ImageUrl.");
                 }
 
-                // 3. Create hoặc Update
+                // 5. Create or Update product
                 if (isCreate)
                 {
+                    _logger.LogInformation(
+                        "Calling CreateProductAsync.");
+
                     productVM.Product.Id = 0;
-                    await _productService.CreateProductAsync(productVM.Product);
-                    TempData["success"] = "Successfully created product!";
+
+                    await _productService.CreateProductAsync(
+                        productVM.Product);
+
+                    _logger.LogInformation(
+                        "CreateProductAsync completed successfully.");
+
+                    TempData["success"] =
+                        "Successfully created product!";
                 }
                 else
                 {
-                    await _productService.UpdateProductAsync(productVM.Product);
-                    TempData["success"] = "Successfully updated product!";
+                    _logger.LogInformation(
+                        "Calling UpdateProductAsync. ProductId: {ProductId}",
+                        productId);
+
+                    await _productService.UpdateProductAsync(
+                        productVM.Product);
+
+                    _logger.LogInformation(
+                        "UpdateProductAsync completed successfully. ProductId: {ProductId}",
+                        productId);
+
+                    TempData["success"] =
+                        "Successfully updated product!";
                 }
 
                 databaseSaved = true;
+
+                _logger.LogInformation(
+                    "Database operation completed successfully. ProductId: {ProductId}",
+                    productId);
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                // 4. Lưu DB lỗi -> xóa ảnh vừa upload để tránh file rác
-                if (!databaseSaved && !string.IsNullOrWhiteSpace(newImageUrl))
+                // 6. Log the actual exception
+                _logger.LogError(
+                    ex,
+                    "UPSERT FAILED. Operation: {Operation}, ProductId: {ProductId}, DatabaseSaved: {DatabaseSaved}",
+                    isCreate ? "CREATE" : "UPDATE",
+                    productId,
+                    databaseSaved);
+
+                // 7. Clean up newly uploaded image if database operation failed
+                if (!databaseSaved &&
+                    !string.IsNullOrWhiteSpace(newImageUrl))
                 {
                     try
                     {
-                        await _imageStorageService.DeleteAsync(newImageUrl);
+                        _logger.LogInformation(
+                            "Cleaning up newly uploaded image: {ImageUrl}",
+                            newImageUrl);
+
+                        await _imageStorageService.DeleteAsync(
+                            newImageUrl);
+
+                        _logger.LogInformation(
+                            "Newly uploaded image deleted successfully.");
                     }
-                    catch
+                    catch (Exception cleanupEx)
                     {
-                        // Ghi log nếu cần
+                        _logger.LogError(
+                            cleanupEx,
+                            "Failed to clean up newly uploaded image: {ImageUrl}",
+                            newImageUrl);
                     }
                 }
 
@@ -149,28 +269,50 @@ namespace BulkyBookWeb.Areas.Admin.Controllers
                     "An error occurred while saving the product. Please try again.");
 
                 await PopulateCategoryListAsync(productVM);
+
+                _logger.LogWarning(
+                    "Returning Upsert view because the operation failed.");
+
                 return View(productVM);
             }
 
-            // 5. Chỉ xóa ảnh cũ khi DB đã lưu thành công VÀ có upload ảnh mới VÀ ảnh cũ khác ảnh mới
+            // 8. Delete old image only after database update succeeds
             if (databaseSaved &&
                 !string.IsNullOrWhiteSpace(newImageUrl) &&
                 !string.IsNullOrWhiteSpace(oldImageUrl) &&
-                !string.Equals(oldImageUrl, newImageUrl, StringComparison.OrdinalIgnoreCase))
+                !string.Equals(
+                    oldImageUrl,
+                    newImageUrl,
+                    StringComparison.OrdinalIgnoreCase))
             {
                 try
                 {
+                    _logger.LogInformation(
+                        "Deleting old product image: {OldImageUrl}",
+                        oldImageUrl);
+
                     await _imageStorageService.DeleteAsync(oldImageUrl);
+
+                    _logger.LogInformation(
+                        "Old product image deleted successfully.");
                 }
-                catch
+                catch (Exception ex)
                 {
-                    // Sản phẩm đã lưu thành công; không rollback DB/ảnh mới
+                    _logger.LogError(
+                        ex,
+                        "Product was saved successfully, but failed to delete old image: {OldImageUrl}",
+                        oldImageUrl);
                 }
             }
 
-            // 6. Redirect (PRG pattern)
+            _logger.LogInformation(
+                "========== UPSERT PRODUCT COMPLETED. ProductId: {ProductId} ==========",
+                productId);
+
+            // 9. PRG pattern
             return RedirectToAction(nameof(Index));
         }
+
 
         private async Task PopulateCategoryListAsync(ProductVM productVM)
         {
