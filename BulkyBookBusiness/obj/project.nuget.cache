@@ -1,9 +1,12 @@
 {
   "version": 2,
-  "dgSpecHash": "vSKMmBZ8Azo=",
+  "dgSpecHash": "X5hZCJ7mBC0=",
   "success": true,
   "projectFilePath": "D:\\VisualStudio\\source\\repos\\BulkyBook\\BulkyBookBusiness\\BulkyBookBusiness.csproj",
   "expectedPackageFiles": [
+    "C:\\Users\\Loc Nguyen\\.nuget\\packages\\awssdk.core\\4.1.100.2\\awssdk.core.4.1.100.2.nupkg.sha512",
+    "C:\\Users\\Loc Nguyen\\.nuget\\packages\\awssdk.extensions.numerics\\4.1.100\\awssdk.extensions.numerics.4.1.100.nupkg.sha512",
+    "C:\\Users\\Loc Nguyen\\.nuget\\packages\\awssdk.s3\\4.1.100.2\\awssdk.s3.4.1.100.2.nupkg.sha512",
     "C:\\Users\\Loc Nguyen\\.nuget\\packages\\mailjet.api\\4.0.1\\mailjet.api.4.0.1.nupkg.sha512",
     "C:\\Users\\Loc Nguyen\\.nuget\\packages\\microsoft.aspnetcore.antiforgery\\2.3.12\\microsoft.aspnetcore.antiforgery.2.3.12.nupkg.sha512",
     "C:\\Users\\Loc Nguyen\\.nuget\\packages\\microsoft.aspnetcore.authentication.abstractions\\2.3.11\\microsoft.aspnetcore.authentication.abstractions.2.3.11.nupkg.sha512",
@@ -69,6 +72,7 @@
     "C:\\Users\\Loc Nguyen\\.nuget\\packages\\system.componentmodel.annotations\\5.0.0\\system.componentmodel.annotations.5.0.0.nupkg.sha512",
     "C:\\Users\\Loc Nguyen\\.nuget\\packages\\system.configuration.configurationmanager\\10.0.0\\system.configuration.configurationmanager.10.0.0.nupkg.sha512",
     "C:\\Users\\Loc Nguyen\\.nuget\\packages\\system.diagnostics.eventlog\\10.0.0\\system.diagnostics.eventlog.10.0.0.nupkg.sha512",
+    "C:\\Users\\Loc Nguyen\\.nuget\\packages\\system.io.hashing\\11.0.0\\system.io.hashing.11.0.0.nupkg.sha512",
     "C:\\Users\\Loc Nguyen\\.nuget\\packages\\system.security.cryptography.pkcs\\10.0.13\\system.security.cryptography.pkcs.10.0.13.nupkg.sha512",
     "C:\\Users\\Loc Nguyen\\.nuget\\packages\\system.security.cryptography.protecteddata\\10.0.0\\system.security.cryptography.protecteddata.10.0.0.nupkg.sha512",
     "C:\\Users\\Loc Nguyen\\.nuget\\packages\\system.security.cryptography.xml\\8.0.4\\system.security.cryptography.xml.8.0.4.nupkg.sha512"

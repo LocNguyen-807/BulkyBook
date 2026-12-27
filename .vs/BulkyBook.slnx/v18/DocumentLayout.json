@@ -3,24 +3,24 @@
   "WorkspaceRootPath": "D:\\VisualStudio\\source\\repos\\BulkyBook\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{7E105D01-B89B-4E37-976D-D27D71DC442B}|BulkyBookDataAccess\\BulkyBookDataAccess.csproj|d:\\visualstudio\\source\\repos\\bulkybook\\bulkybookdataaccess\\migrations\\20261227072332_initialpostgres.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{7E105D01-B89B-4E37-976D-D27D71DC442B}|BulkyBookDataAccess\\BulkyBookDataAccess.csproj|solutionrelative:bulkybookdataaccess\\migrations\\20261227072332_initialpostgres.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{12B9127B-7FC5-5E71-AAFD-3B4ECDCFD278}|BulkyBookWeb\\BulkyBookWeb.csproj|d:\\visualstudio\\source\\repos\\bulkybook\\bulkybookweb\\areas\\admin\\controllers\\productcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{12B9127B-7FC5-5E71-AAFD-3B4ECDCFD278}|BulkyBookWeb\\BulkyBookWeb.csproj|solutionrelative:bulkybookweb\\areas\\admin\\controllers\\productcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{7E105D01-B89B-4E37-976D-D27D71DC442B}|BulkyBookDataAccess\\BulkyBookDataAccess.csproj|d:\\visualstudio\\source\\repos\\bulkybook\\bulkybookdataaccess\\data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{7E105D01-B89B-4E37-976D-D27D71DC442B}|BulkyBookDataAccess\\BulkyBookDataAccess.csproj|solutionrelative:bulkybookdataaccess\\data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{B4745E52-D542-4FED-A43D-851EFB5EDE7F}|BulkyBookModels\\BulkyBookModels.csproj|d:\\visualstudio\\source\\repos\\bulkybook\\bulkybookmodels\\configuration\\neonstorageoptions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4745E52-D542-4FED-A43D-851EFB5EDE7F}|BulkyBookModels\\BulkyBookModels.csproj|solutionrelative:bulkybookmodels\\configuration\\neonstorageoptions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{7E105D01-B89B-4E37-976D-D27D71DC442B}|BulkyBookDataAccess\\BulkyBookDataAccess.csproj|d:\\visualstudio\\source\\repos\\bulkybook\\bulkybookdataaccess\\dbinitializer\\dbinitializer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{7E105D01-B89B-4E37-976D-D27D71DC442B}|BulkyBookDataAccess\\BulkyBookDataAccess.csproj|solutionrelative:bulkybookdataaccess\\dbinitializer\\dbinitializer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{EFEB1E88-026D-46DD-A350-DBADDF7C4B52}|BulkyBookBusiness\\BulkyBookBusiness.csproj|d:\\visualstudio\\source\\repos\\bulkybook\\bulkybookbusiness\\services\\neonimagestorageservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EFEB1E88-026D-46DD-A350-DBADDF7C4B52}|BulkyBookBusiness\\BulkyBookBusiness.csproj|solutionrelative:bulkybookbusiness\\services\\neonimagestorageservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{12B9127B-7FC5-5E71-AAFD-3B4ECDCFD278}|BulkyBookWeb\\BulkyBookWeb.csproj|d:\\visualstudio\\source\\repos\\bulkybook\\bulkybookweb\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{12B9127B-7FC5-5E71-AAFD-3B4ECDCFD278}|BulkyBookWeb\\BulkyBookWeb.csproj|solutionrelative:bulkybookweb\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{12B9127B-7FC5-5E71-AAFD-3B4ECDCFD278}|BulkyBookWeb\\BulkyBookWeb.csproj|d:\\visualstudio\\source\\repos\\bulkybook\\bulkybookweb\\appsettings.production.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
-      "RelativeMoniker": "D:0:0:{12B9127B-7FC5-5E71-AAFD-3B4ECDCFD278}|BulkyBookWeb\\BulkyBookWeb.csproj|solutionrelative:bulkybookweb\\appsettings.production.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+      "AbsoluteMoniker": "D:0:0:{EFEB1E88-026D-46DD-A350-DBADDF7C4B52}|BulkyBookBusiness\\BulkyBookBusiness.csproj|d:\\visualstudio\\source\\repos\\bulkybook\\bulkybookbusiness\\services\\iservices\\iimagestorageservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EFEB1E88-026D-46DD-A350-DBADDF7C4B52}|BulkyBookBusiness\\BulkyBookBusiness.csproj|solutionrelative:bulkybookbusiness\\services\\iservices\\iimagestorageservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -29,48 +29,22 @@
       "VerticalTabListWidth": 256,
       "DocumentGroups": [
         {
-          "DockedWidth": 971,
-          "SelectedChildIndex": 2,
+          "DockedWidth": 1075,
+          "SelectedChildIndex": 0,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "Program.cs",
-              "DocumentMoniker": "D:\\VisualStudio\\source\\repos\\BulkyBook\\BulkyBookWeb\\Program.cs",
-              "RelativeDocumentMoniker": "BulkyBookWeb\\Program.cs",
-              "ToolTip": "D:\\VisualStudio\\source\\repos\\BulkyBook\\BulkyBookWeb\\Program.cs",
-              "RelativeToolTip": "BulkyBookWeb\\Program.cs",
-              "ViewState": "AgIAAAgAAAAAAAAAAAAkwBIAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-26T18:52:41.018Z",
-              "IsPinned": true,
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "ApplicationDBContext.cs",
-              "DocumentMoniker": "D:\\VisualStudio\\source\\repos\\BulkyBook\\BulkyBookDataAccess\\Data\\ApplicationDBContext.cs",
-              "RelativeDocumentMoniker": "BulkyBookDataAccess\\Data\\ApplicationDBContext.cs",
-              "ToolTip": "D:\\VisualStudio\\source\\repos\\BulkyBook\\BulkyBookDataAccess\\Data\\ApplicationDBContext.cs",
-              "RelativeToolTip": "BulkyBookDataAccess\\Data\\ApplicationDBContext.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAA3AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-27T07:27:29.94Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "20261227072332_InitialPostgres.cs",
-              "DocumentMoniker": "D:\\VisualStudio\\source\\repos\\BulkyBook\\BulkyBookDataAccess\\Migrations\\20261227072332_InitialPostgres.cs",
-              "RelativeDocumentMoniker": "BulkyBookDataAccess\\Migrations\\20261227072332_InitialPostgres.cs",
-              "ToolTip": "D:\\VisualStudio\\source\\repos\\BulkyBook\\BulkyBookDataAccess\\Migrations\\20261227072332_InitialPostgres.cs",
-              "RelativeToolTip": "BulkyBookDataAccess\\Migrations\\20261227072332_InitialPostgres.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAApAAAAAAAAAA==",
+              "Title": "ProductController.cs",
+              "DocumentMoniker": "D:\\VisualStudio\\source\\repos\\BulkyBook\\BulkyBookWeb\\Areas\\Admin\\Controllers\\ProductController.cs",
+              "RelativeDocumentMoniker": "BulkyBookWeb\\Areas\\Admin\\Controllers\\ProductController.cs",
+              "ToolTip": "D:\\VisualStudio\\source\\repos\\BulkyBook\\BulkyBookWeb\\Areas\\Admin\\Controllers\\ProductController.cs",
+              "RelativeToolTip": "BulkyBookWeb\\Areas\\Admin\\Controllers\\ProductController.cs",
+              "ViewState": "AgIAADoAAAAAAAAAAAAYwLYAAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-27T07:27:21.886Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-27T08:26:34.61Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Bookmark",
@@ -83,32 +57,63 @@
             {
               "$type": "Document",
               "DocumentIndex": 2,
-              "Title": "DbInitializer.cs",
-              "DocumentMoniker": "D:\\VisualStudio\\source\\repos\\BulkyBook\\BulkyBookDataAccess\\DbInitializer\\DbInitializer.cs",
-              "RelativeDocumentMoniker": "BulkyBookDataAccess\\DbInitializer\\DbInitializer.cs",
-              "ToolTip": "D:\\VisualStudio\\source\\repos\\BulkyBook\\BulkyBookDataAccess\\DbInitializer\\DbInitializer.cs",
-              "RelativeToolTip": "BulkyBookDataAccess\\DbInitializer\\DbInitializer.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAA3AAAAAAAAAA==",
+              "Title": "NeonImageStorageService.cs",
+              "DocumentMoniker": "D:\\VisualStudio\\source\\repos\\BulkyBook\\BulkyBookBusiness\\Services\\NeonImageStorageService.cs",
+              "RelativeDocumentMoniker": "BulkyBookBusiness\\Services\\NeonImageStorageService.cs",
+              "ToolTip": "D:\\VisualStudio\\source\\repos\\BulkyBook\\BulkyBookBusiness\\Services\\NeonImageStorageService.cs",
+              "RelativeToolTip": "BulkyBookBusiness\\Services\\NeonImageStorageService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAjAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-26T15:35:00.775Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-27T08:49:56.922Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
               "DocumentIndex": 4,
-              "Title": "appsettings.Production.json",
-              "DocumentMoniker": "D:\\VisualStudio\\source\\repos\\BulkyBook\\BulkyBookWeb\\appsettings.Production.json",
-              "RelativeDocumentMoniker": "BulkyBookWeb\\appsettings.Production.json",
-              "ToolTip": "D:\\VisualStudio\\source\\repos\\BulkyBook\\BulkyBookWeb\\appsettings.Production.json",
-              "RelativeToolTip": "BulkyBookWeb\\appsettings.Production.json",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2026-12-26T14:40:22.896Z"
+              "Title": "IImageStorageService.cs",
+              "DocumentMoniker": "D:\\VisualStudio\\source\\repos\\BulkyBook\\BulkyBookBusiness\\Services\\iServices\\IImageStorageService.cs",
+              "RelativeDocumentMoniker": "BulkyBookBusiness\\Services\\iServices\\IImageStorageService.cs",
+              "ToolTip": "D:\\VisualStudio\\source\\repos\\BulkyBook\\BulkyBookBusiness\\Services\\iServices\\IImageStorageService.cs",
+              "RelativeToolTip": "BulkyBookBusiness\\Services\\iServices\\IImageStorageService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-27T08:49:36.068Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\VisualStudio\\source\\repos\\BulkyBook\\BulkyBookWeb\\Program.cs",
+              "RelativeDocumentMoniker": "BulkyBookWeb\\Program.cs",
+              "ToolTip": "D:\\VisualStudio\\source\\repos\\BulkyBook\\BulkyBookWeb\\Program.cs",
+              "RelativeToolTip": "BulkyBookWeb\\Program.cs",
+              "ViewState": "AgIAABsAAAAAAAAAAAAAACwAAAA8AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-27T08:45:46.384Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "NeonStorageOptions.cs",
+              "DocumentMoniker": "D:\\VisualStudio\\source\\repos\\BulkyBook\\BulkyBookModels\\Configuration\\NeonStorageOptions.cs",
+              "RelativeDocumentMoniker": "BulkyBookModels\\Configuration\\NeonStorageOptions.cs",
+              "ToolTip": "D:\\VisualStudio\\source\\repos\\BulkyBook\\BulkyBookModels\\Configuration\\NeonStorageOptions.cs",
+              "RelativeToolTip": "BulkyBookModels\\Configuration\\NeonStorageOptions.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-27T08:44:57.327Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
             }
           ]
         },
         {
-          "DockedWidth": 372,
+          "DockedWidth": 268,
           "SelectedChildIndex": -1,
           "Children": [
             {

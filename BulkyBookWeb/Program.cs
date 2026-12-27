@@ -8,6 +8,9 @@ using BulkyBookModels;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Stripe;
+using Amazon.Runtime;
+using Amazon.S3;
+using BulkyBookModels.Configuration;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -38,6 +41,7 @@ builder.Services.AddScoped<IShoppingCartService, ShoppingCartService>();
 builder.Services.AddScoped<IApplicationUserService, ApplicationUserService>();
 builder.Services.AddScoped<IOrderService, OrderService>();
 builder.Services.AddScoped<IEmailService, EmailService>();
+builder.Services.AddScoped<IImageStorageService, NeonImageStorageService>();
 builder.Services.AddScoped<IDbInitializer, DbInitializer>();
 
 builder.Services.ConfigureApplicationCookie(options =>
@@ -48,6 +52,34 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.ExpireTimeSpan = TimeSpan.FromDays(30);
 
 });
+
+
+builder.Services.Configure<NeonStorageOptions>(
+    builder.Configuration.GetSection("NeonStorage")
+);
+
+builder.Services.AddSingleton<IAmazonS3>(serviceProvider =>
+{
+    var options = serviceProvider
+        .GetRequiredService<
+            Microsoft.Extensions.Options.IOptions<NeonStorageOptions>>()
+        .Value;
+
+    var credentials = new BasicAWSCredentials(
+        options.AccessKey,
+        options.SecretKey
+    );
+
+    var config = new AmazonS3Config
+    {
+        ServiceURL = options.Endpoint,
+        AuthenticationRegion = options.Region,
+        ForcePathStyle = true
+    };
+
+    return new AmazonS3Client(credentials, config);
+});
+
 
 var app = builder.Build();
 

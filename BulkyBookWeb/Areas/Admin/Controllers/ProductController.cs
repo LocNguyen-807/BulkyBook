@@ -20,12 +20,14 @@ namespace BulkyBookWeb.Areas.Admin.Controllers
         private readonly ICategoryService _categoryService;
         private readonly IWebHostEnvironment _webHostEnvironment;
 
-        public ProductController(IProductService productService, ICategoryService categoryService, IWebHostEnvironment webHostEnvironment)
+        private readonly IImageStorageService _imageStorageService;
+
+        public ProductController(IProductService productService, ICategoryService categoryService, IWebHostEnvironment webHostEnvironment, IImageStorageService imageStorageService)
         {
             _productService = productService;
             _categoryService = categoryService;
             _webHostEnvironment = webHostEnvironment;
-
+            _imageStorageService = imageStorageService;
         }
 
         public async Task<IActionResult> Index()
@@ -67,56 +69,117 @@ namespace BulkyBookWeb.Areas.Admin.Controllers
         [ActionName("Upsert")]
         public async Task<IActionResult> UpsertPOST(ProductVM productVM, IFormFile? file)
         {
-            if (ModelState.IsValid)
+            if (productVM?.Product == null)
             {
-                if(file != null)
+                return BadRequest();
+            }
+
+            // 1. Validate model
+            if (!ModelState.IsValid)
+            {
+                await PopulateCategoryListAsync(productVM);
+                return View(productVM);
+            }
+
+            bool isCreate = productVM.Product.Id == 0;
+            string? oldImageUrl = null;
+            Product? existingProduct = null;
+
+            if (!isCreate)
+            {
+                // Lấy bản ghi thật từ DB để giữ ImageUrl gốc và tránh ghi đè nhầm dữ liệu
+                existingProduct = await _productService.GetProductByIdAsync(productVM.Product.Id);
+                if (existingProduct == null)
                 {
-                    string wwwWebRoot = _webHostEnvironment.WebRootPath;
-                    string fileName = Guid.NewGuid().ToString() + Path.GetExtension(file.FileName);
-                    string productPath = Path.Combine("images", "products");
-                    string finalPath = Path.Combine(wwwWebRoot, productPath);
-
-                    if (!Directory.Exists(finalPath)){
-                        Directory.CreateDirectory(finalPath);
-                    }
-
-                    using(var fileStream = new FileStream(Path.Combine(finalPath, fileName), FileMode.Create))
-                    {
-                        file.CopyTo(fileStream);
-                    }
-
-                    productVM.Product.ImageUrl = $"/images/products/{fileName}";
+                    return NotFound();
                 }
 
-                if (productVM.Product.Id == null || productVM.Product.Id == 0)
+                oldImageUrl = existingProduct.ImageUrl;
+            }
+
+            string? newImageUrl = null;
+            bool databaseSaved = false;
+
+            try
+            {
+                // 2. Upload ảnh mới (nếu có)
+                if (file != null && file.Length > 0)
                 {
+                    newImageUrl = await _imageStorageService.UploadAsync(file);
+                    productVM.Product.ImageUrl = newImageUrl;
+                }
+                else if (!isCreate)
+                {
+                    // Không chọn file mới -> giữ nguyên ảnh cũ trong DB
+                    productVM.Product.ImageUrl = oldImageUrl;
+                }
+
+                // 3. Create hoặc Update
+                if (isCreate)
+                {
+                    productVM.Product.Id = 0;
                     await _productService.CreateProductAsync(productVM.Product);
                     TempData["success"] = "Successfully created product!";
-                    return RedirectToAction("Index");
                 }
                 else
                 {
                     await _productService.UpdateProductAsync(productVM.Product);
                     TempData["success"] = "Successfully updated product!";
-                    return View(productVM);
                 }
 
+                databaseSaved = true;
             }
-            else
+            catch (Exception)
             {
-                IEnumerable<Category> categories = await _categoryService.GetAllCategoriesAsync();
-                productVM = new()
+                // 4. Lưu DB lỗi -> xóa ảnh vừa upload để tránh file rác
+                if (!databaseSaved && !string.IsNullOrWhiteSpace(newImageUrl))
                 {
-                    CategoryList = categories.Select(
-                    c => new SelectListItem
+                    try
                     {
-                        Text = c.Name,
-                        Value = c.Id.ToString()
+                        await _imageStorageService.DeleteAsync(newImageUrl);
                     }
-                    ),
-                };
+                    catch
+                    {
+                        // Ghi log nếu cần
+                    }
+                }
+
+                ModelState.AddModelError(
+                    string.Empty,
+                    "An error occurred while saving the product. Please try again.");
+
+                await PopulateCategoryListAsync(productVM);
                 return View(productVM);
             }
+
+            // 5. Chỉ xóa ảnh cũ khi DB đã lưu thành công VÀ có upload ảnh mới VÀ ảnh cũ khác ảnh mới
+            if (databaseSaved &&
+                !string.IsNullOrWhiteSpace(newImageUrl) &&
+                !string.IsNullOrWhiteSpace(oldImageUrl) &&
+                !string.Equals(oldImageUrl, newImageUrl, StringComparison.OrdinalIgnoreCase))
+            {
+                try
+                {
+                    await _imageStorageService.DeleteAsync(oldImageUrl);
+                }
+                catch
+                {
+                    // Sản phẩm đã lưu thành công; không rollback DB/ảnh mới
+                }
+            }
+
+            // 6. Redirect (PRG pattern)
+            return RedirectToAction(nameof(Index));
+        }
+
+        private async Task PopulateCategoryListAsync(ProductVM productVM)
+        {
+            var categories = await _categoryService.GetAllCategoriesAsync();
+            productVM.CategoryList = categories.Select(c => new SelectListItem
+            {
+                Text = c.Name,
+                Value = c.Id.ToString()
+            });
         }
 
         [HttpDelete]

@@ -1,9 +1,12 @@
 {
   "version": 2,
-  "dgSpecHash": "c156UpMA+YE=",
+  "dgSpecHash": "sccP/pd5gu8=",
   "success": true,
   "projectFilePath": "D:\\VisualStudio\\source\\repos\\BulkyBook\\BulkyBookWeb\\BulkyBookWeb.csproj",
   "expectedPackageFiles": [
+    "C:\\Users\\Loc Nguyen\\.nuget\\packages\\awssdk.core\\4.1.100.2\\awssdk.core.4.1.100.2.nupkg.sha512",
+    "C:\\Users\\Loc Nguyen\\.nuget\\packages\\awssdk.extensions.numerics\\4.1.100\\awssdk.extensions.numerics.4.1.100.nupkg.sha512",
+    "C:\\Users\\Loc Nguyen\\.nuget\\packages\\awssdk.s3\\4.1.100.2\\awssdk.s3.4.1.100.2.nupkg.sha512",
     "C:\\Users\\Loc Nguyen\\.nuget\\packages\\humanizer\\2.14.1\\humanizer.2.14.1.nupkg.sha512",
     "C:\\Users\\Loc Nguyen\\.nuget\\packages\\humanizer.core\\2.14.1\\humanizer.core.2.14.1.nupkg.sha512",
     "C:\\Users\\Loc Nguyen\\.nuget\\packages\\humanizer.core.af\\2.14.1\\humanizer.core.af.2.14.1.nupkg.sha512",
@@ -113,6 +116,7 @@
     "C:\\Users\\Loc Nguyen\\.nuget\\packages\\system.composition.typedparts\\9.0.0\\system.composition.typedparts.9.0.0.nupkg.sha512",
     "C:\\Users\\Loc Nguyen\\.nuget\\packages\\system.configuration.configurationmanager\\10.0.0\\system.configuration.configurationmanager.10.0.0.nupkg.sha512",
     "C:\\Users\\Loc Nguyen\\.nuget\\packages\\system.data.datasetextensions\\4.5.0\\system.data.datasetextensions.4.5.0.nupkg.sha512",
+    "C:\\Users\\Loc Nguyen\\.nuget\\packages\\system.io.hashing\\11.0.0\\system.io.hashing.11.0.0.nupkg.sha512",
     "C:\\Users\\Loc Nguyen\\.nuget\\packages\\system.reflection.metadataloadcontext\\8.0.0\\system.reflection.metadataloadcontext.8.0.0.nupkg.sha512",
     "C:\\Users\\Loc Nguyen\\.nuget\\packages\\system.security.cryptography.pkcs\\10.0.13\\system.security.cryptography.pkcs.10.0.13.nupkg.sha512",
     "C:\\Users\\Loc Nguyen\\.nuget\\packages\\system.security.cryptography.protecteddata\\10.0.0\\system.security.cryptography.protecteddata.10.0.0.nupkg.sha512"
