@@ -54,14 +54,29 @@ namespace BulkyBookBusiness.Services
             _context.SaveChanges();
         }
 
-
-
         public async Task UpdateProductAsync(Product product)
         {
-            _context.Products.Update(product);
+            var existingProduct = await _context.Products
+                .FirstOrDefaultAsync(p => p.Id == product.Id);
+
+            if (existingProduct == null)
+            {
+                throw new KeyNotFoundException(
+                    $"Product with ID {product.Id} was not found.");
+            }
+
+            existingProduct.Title = product.Title;
+            existingProduct.Description = product.Description;
+            existingProduct.ISBN = product.ISBN;
+            existingProduct.Author = product.Author;
+            existingProduct.Price = product.Price;
+            existingProduct.Price50 = product.Price50;
+            existingProduct.Price100 = product.Price100;
+            existingProduct.ListPrice = product.ListPrice;
+            existingProduct.CategoryId = product.CategoryId;
+            existingProduct.ImageUrl = product.ImageUrl;
+
             await _context.SaveChangesAsync();
         }
-
-        
     }
 }

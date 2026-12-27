@@ -65,220 +65,113 @@ namespace BulkyBookWeb.Areas.Admin.Controllers
 
         }
 
-
         [HttpPost]
         [ValidateAntiForgeryToken]
         [ActionName("Upsert")]
         public async Task<IActionResult> UpsertPOST(
-            ProductVM productVM,
-            IFormFile? file)
+            ProductVM productVM, IFormFile? file)
         {
-            _logger.LogInformation(
-                "========== UPSERT PRODUCT STARTED ==========");
-
-            // 1. Check incoming model
             if (productVM?.Product == null)
-            {
-                _logger.LogWarning(
-                    "Upsert failed: ProductVM or Product is null.");
-
                 return BadRequest();
-            }
 
-            int productId = productVM.Product.Id;
-
-            bool isCreate = productId == 0;
-
-            _logger.LogInformation(
-                "Operation: {Operation}, ProductId: {ProductId}",
-                isCreate ? "CREATE" : "UPDATE",
-                productId);
-
-            _logger.LogInformation(
-                "Incoming product: Title={Title}, CategoryId={CategoryId}, HasFile={HasFile}, FileSize={FileSize}",
-                productVM.Product.Title,
-                productVM.Product.CategoryId,
-                file != null && file.Length > 0,
-                file?.Length ?? 0);
-
-            // 2. Validate ModelState
             if (!ModelState.IsValid)
             {
-                _logger.LogWarning(
-                    "ModelState is INVALID. ProductId: {ProductId}",
-                    productId);
-
-                foreach (var entry in ModelState)
-                {
-                    foreach (var error in entry.Value.Errors)
-                    {
-                        _logger.LogWarning(
-                            "ModelState Error - Field: {Field}, Error: {Error}",
-                            entry.Key,
-                            !string.IsNullOrWhiteSpace(error.ErrorMessage)
-                                ? error.ErrorMessage
-                                : error.Exception?.Message);
-                    }
-                }
-
                 await PopulateCategoryListAsync(productVM);
-
                 return View(productVM);
             }
 
-            _logger.LogInformation(
-                "ModelState is VALID.");
+            bool isCreate = productVM.Product.Id == 0;
 
             string? oldImageUrl = null;
             string? newImageUrl = null;
 
-            bool databaseSaved = false;
-
             try
             {
-                // 3. Retrieve existing product when updating
+                // 1. Get existing product
                 if (!isCreate)
                 {
-                    _logger.LogInformation(
-                        "Retrieving existing product. ProductId: {ProductId}",
-                        productId);
-
                     var existingProduct =
-                        await _productService.GetProductByIdAsync(productId);
+                        await _productService.GetProductByIdAsync(
+                            productVM.Product.Id);
 
                     if (existingProduct == null)
-                    {
-                        _logger.LogWarning(
-                            "Product not found. ProductId: {ProductId}",
-                            productId);
-
                         return NotFound();
-                    }
 
                     oldImageUrl = existingProduct.ImageUrl;
-
-                    _logger.LogInformation(
-                        "Existing product retrieved successfully. ProductId: {ProductId}, OldImageUrl: {OldImageUrl}",
-                        productId,
-                        oldImageUrl);
                 }
 
-                // 4. Upload new image if provided
+                // 2. Upload new image
                 if (file != null && file.Length > 0)
                 {
-                    _logger.LogInformation(
-                        "Uploading new image to Neon Storage. FileName: {FileName}, Size: {FileSize}",
-                        Path.GetFileName(file.FileName),
-                        file.Length);
-
                     newImageUrl =
                         await _imageStorageService.UploadAsync(file);
 
                     productVM.Product.ImageUrl = newImageUrl;
-
-                    _logger.LogInformation(
-                        "Image uploaded successfully. ImageUrl: {ImageUrl}",
-                        newImageUrl);
                 }
                 else if (!isCreate)
                 {
-                    // Keep the original image when no new file is uploaded
                     productVM.Product.ImageUrl = oldImageUrl;
-
-                    _logger.LogInformation(
-                        "No new image uploaded. Keeping existing ImageUrl.");
                 }
 
-                // 5. Create or Update product
+                // 3. Create or Update
                 if (isCreate)
                 {
-                    _logger.LogInformation(
-                        "Calling CreateProductAsync.");
-
-                    productVM.Product.Id = 0;
-
                     await _productService.CreateProductAsync(
                         productVM.Product);
-
-                    _logger.LogInformation(
-                        "CreateProductAsync completed successfully.");
 
                     TempData["success"] =
                         "Successfully created product!";
                 }
                 else
                 {
-                    _logger.LogInformation(
-                        "Calling UpdateProductAsync. ProductId: {ProductId}",
-                        productId);
-
                     await _productService.UpdateProductAsync(
                         productVM.Product);
-
-                    _logger.LogInformation(
-                        "UpdateProductAsync completed successfully. ProductId: {ProductId}",
-                        productId);
 
                     TempData["success"] =
                         "Successfully updated product!";
                 }
 
-                databaseSaved = true;
-
                 _logger.LogInformation(
-                    "Database operation completed successfully. ProductId: {ProductId}",
-                    productId);
+                    "Product {ProductId} {Operation} successfully.",
+                    productVM.Product.Id,
+                    isCreate ? "created" : "updated");
             }
             catch (Exception ex)
             {
-                // 6. Log the actual exception
                 _logger.LogError(
                     ex,
-                    "UPSERT FAILED. Operation: {Operation}, ProductId: {ProductId}, DatabaseSaved: {DatabaseSaved}",
-                    isCreate ? "CREATE" : "UPDATE",
-                    productId,
-                    databaseSaved);
+                    "Failed to {Operation} product. ProductId: {ProductId}",
+                    isCreate ? "create" : "update",
+                    productVM.Product.Id);
 
-                // 7. Clean up newly uploaded image if database operation failed
-                if (!databaseSaved &&
-                    !string.IsNullOrWhiteSpace(newImageUrl))
+                // Cleanup newly uploaded image
+                if (!string.IsNullOrWhiteSpace(newImageUrl))
                 {
                     try
                     {
-                        _logger.LogInformation(
-                            "Cleaning up newly uploaded image: {ImageUrl}",
-                            newImageUrl);
-
                         await _imageStorageService.DeleteAsync(
                             newImageUrl);
-
-                        _logger.LogInformation(
-                            "Newly uploaded image deleted successfully.");
                     }
                     catch (Exception cleanupEx)
                     {
                         _logger.LogError(
                             cleanupEx,
-                            "Failed to clean up newly uploaded image: {ImageUrl}",
+                            "Failed to delete uploaded image: {ImageUrl}",
                             newImageUrl);
                     }
                 }
 
                 ModelState.AddModelError(
                     string.Empty,
-                    "An error occurred while saving the product. Please try again.");
+                    "An error occurred while saving the product.");
 
                 await PopulateCategoryListAsync(productVM);
-
-                _logger.LogWarning(
-                    "Returning Upsert view because the operation failed.");
 
                 return View(productVM);
             }
 
-            // 8. Delete old image only after database update succeeds
-            if (databaseSaved &&
-                !string.IsNullOrWhiteSpace(newImageUrl) &&
+            // 4. Delete old image after successful update
+            if (!string.IsNullOrWhiteSpace(newImageUrl) &&
                 !string.IsNullOrWhiteSpace(oldImageUrl) &&
                 !string.Equals(
                     oldImageUrl,
@@ -287,29 +180,17 @@ namespace BulkyBookWeb.Areas.Admin.Controllers
             {
                 try
                 {
-                    _logger.LogInformation(
-                        "Deleting old product image: {OldImageUrl}",
-                        oldImageUrl);
-
                     await _imageStorageService.DeleteAsync(oldImageUrl);
-
-                    _logger.LogInformation(
-                        "Old product image deleted successfully.");
                 }
                 catch (Exception ex)
                 {
                     _logger.LogError(
                         ex,
-                        "Product was saved successfully, but failed to delete old image: {OldImageUrl}",
+                        "Failed to delete old image: {ImageUrl}",
                         oldImageUrl);
                 }
             }
 
-            _logger.LogInformation(
-                "========== UPSERT PRODUCT COMPLETED. ProductId: {ProductId} ==========",
-                productId);
-
-            // 9. PRG pattern
             return RedirectToAction(nameof(Index));
         }
 
