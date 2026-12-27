@@ -13,3 +13,4 @@ D:\VisualStudio\source\repos\BulkyBook\BulkyBookModels\obj\Debug\net10.0\BulkyBo
 D:\VisualStudio\source\repos\BulkyBook\BulkyBookModels\obj\Debug\net10.0\refint\BulkyBookModels.dll
 D:\VisualStudio\source\repos\BulkyBook\BulkyBookModels\obj\Debug\net10.0\BulkyBookModels.pdb
 D:\VisualStudio\source\repos\BulkyBook\BulkyBookModels\obj\Debug\net10.0\ref\BulkyBookModels.dll
+D:\VisualStudio\source\repos\BulkyBook\BulkyBookModels\obj\Debug\net10.0\BulkyBookModels.sourcelink.json

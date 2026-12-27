@@ -11,3 +11,4 @@ D:\VisualStudio\source\repos\BulkyBook\BulkyBookUtility\obj\Debug\net10.0\BulkyB
 D:\VisualStudio\source\repos\BulkyBook\BulkyBookUtility\obj\Debug\net10.0\ref\BulkyBookUtility.dll
 D:\VisualStudio\source\repos\BulkyBook\BulkyBookUtility\obj\Debug\net10.0\BulkyBookUtility.csproj.AssemblyReference.cache
 D:\VisualStudio\source\repos\BulkyBook\BulkyBookUtility\obj\Debug\net10.0\BulkyBoo.00D7A837.Up2Date
+D:\VisualStudio\source\repos\BulkyBook\BulkyBookUtility\obj\Debug\net10.0\BulkyBookUtility.sourcelink.json

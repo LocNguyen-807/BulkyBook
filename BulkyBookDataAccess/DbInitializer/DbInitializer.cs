@@ -1,11 +1,10 @@
-﻿using BulkyBookDataAccess.Data;
+﻿
+using BulkyBookDataAccess.Data;
 using BulkyBookModels;
 using BulkyBookUtility;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.Text;
+using Microsoft.Extensions.Configuration;
 
 namespace BulkyBookDataAccess.DbInitializer
 {
@@ -14,59 +13,116 @@ namespace BulkyBookDataAccess.DbInitializer
         private readonly ApplicationDBContext _db;
         private readonly UserManager<ApplicationUser> _userManager;
         private readonly RoleManager<IdentityRole> _roleManager;
+        private readonly IConfiguration _configuration;
 
-        public DbInitializer(ApplicationDBContext db, UserManager<ApplicationUser> userManager, RoleManager<IdentityRole> roleManager)
+        public DbInitializer(
+            ApplicationDBContext db,
+            UserManager<ApplicationUser> userManager,
+            RoleManager<IdentityRole> roleManager,
+            IConfiguration configuration)
         {
             _db = db;
             _userManager = userManager;
             _roleManager = roleManager;
+            _configuration = configuration;
         }
 
         public async Task InitializeAsync()
         {
-            try
+            // Apply pending PostgreSQL migrations
+            var pendingMigrations =
+                await _db.Database.GetPendingMigrationsAsync();
+
+            if (pendingMigrations.Any())
             {
-                if((await _db.Database.GetPendingMigrationsAsync()).Any())
+                await _db.Database.MigrateAsync();
+            }
+
+            // Create roles independently
+            string[] roles =
+            {
+                SD.RoleCustomer,
+                SD.RoleAdmin,
+                SD.RoleEmployee
+            };
+
+            foreach (var role in roles)
+            {
+                if (!await _roleManager.RoleExistsAsync(role))
                 {
-                    await _db.Database.MigrateAsync();
+                    var roleResult =
+                        await _roleManager.CreateAsync(
+                            new IdentityRole(role));
+
+                    if (!roleResult.Succeeded)
+                    {
+                        throw new Exception(
+                            $"Failed to create role {role}: " +
+                            string.Join(", ",
+                                roleResult.Errors.Select(e => e.Description)));
+                    }
                 }
             }
-            catch (Exception)
+
+            // Seed Admin user
+            var adminEmail =
+                _configuration["AdminSeed:Email"];
+
+            var adminPassword =
+                _configuration["AdminSeed:Password"];
+
+            if (string.IsNullOrWhiteSpace(adminEmail) ||
+                string.IsNullOrWhiteSpace(adminPassword))
             {
-                throw;
+                throw new InvalidOperationException(
+                    "AdminSeed configuration is missing.");
             }
 
-            if (!await _roleManager.RoleExistsAsync(SD.RoleCustomer))
-            {
-                await _roleManager.CreateAsync(new IdentityRole(SD.RoleCustomer));
-                await _roleManager.CreateAsync(new IdentityRole(SD.RoleAdmin));
-                await _roleManager.CreateAsync(new IdentityRole(SD.RoleEmployee));
-            }
+            var user = await _userManager
+                .FindByEmailAsync(adminEmail);
 
-            ApplicationUser user = await _userManager.FindByEmailAsync("admin@gmail.com");
-
-            if(user == null)
+            if (user == null)
             {
-                var result = await _userManager.CreateAsync(new ApplicationUser
+                user = new ApplicationUser
                 {
-                    UserName = "admin@gmail.com",
-                    Email = "admin@gmail.com",
+                    UserName = adminEmail,
+                    Email = adminEmail,
                     EmailConfirmed = true,
-                    Name = "Loc Nguyen",
+                    Name = "Admin",
                     PhoneNumber = "0123456789",
                     StreetAddress = "Test 123",
                     State = "NY",
                     PostalCode = "12345",
-                    City = "Manhattan",
-                }, "Admin123*");
+                    City = "Manhattan"
+                };
 
-                if (result.Succeeded)
+                var result = await _userManager
+                    .CreateAsync(user, adminPassword);
+
+                if (!result.Succeeded)
                 {
-                    user = await _userManager.FindByEmailAsync("admin@gmail.com");
-                    await _userManager.AddToRoleAsync(user, SD.RoleAdmin);
+                    throw new Exception(
+                        "Failed to create Admin: " +
+                        string.Join(", ",
+                            result.Errors.Select(e => e.Description)));
                 }
             }
 
+            // Ensure Admin role is assigned
+            if (!await _userManager.IsInRoleAsync(
+                    user, SD.RoleAdmin))
+            {
+                var roleResult = await _userManager
+                    .AddToRoleAsync(user, SD.RoleAdmin);
+
+                if (!roleResult.Succeeded)
+                {
+                    throw new Exception(
+                        "Failed to assign Admin role: " +
+                        string.Join(", ",
+                            roleResult.Errors.Select(e => e.Description)));
+                }
+            }
         }
     }
 }

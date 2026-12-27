@@ -5,8 +5,6 @@ using BulkyBookUtility;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
-using Microsoft.Identity.Client;
-
 
 namespace BulkyBookWeb.Areas.Identity.Controllers
 {

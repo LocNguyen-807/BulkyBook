@@ -17,3 +17,4 @@ D:\VisualStudio\source\repos\BulkyBook\BulkyBookDataAccess\obj\Debug\net10.0\ref
 D:\VisualStudio\source\repos\BulkyBook\BulkyBookDataAccess\obj\Debug\net10.0\BulkyBookDataAccess.pdb
 D:\VisualStudio\source\repos\BulkyBook\BulkyBookDataAccess\obj\Debug\net10.0\BulkyBookDataAccess.genruntimeconfig.cache
 D:\VisualStudio\source\repos\BulkyBook\BulkyBookDataAccess\obj\Debug\net10.0\ref\BulkyBookDataAccess.dll
+D:\VisualStudio\source\repos\BulkyBook\BulkyBookDataAccess\obj\Debug\net10.0\BulkyBookDataAccess.sourcelink.json

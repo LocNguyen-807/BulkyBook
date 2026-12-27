@@ -17,3 +17,4 @@ D:\VisualStudio\source\repos\BulkyBook\BulkyBookBusiness\obj\Debug\net10.0\Bulky
 D:\VisualStudio\source\repos\BulkyBook\BulkyBookBusiness\obj\Debug\net10.0\refint\BulkyBookBusiness.dll
 D:\VisualStudio\source\repos\BulkyBook\BulkyBookBusiness\obj\Debug\net10.0\BulkyBookBusiness.pdb
 D:\VisualStudio\source\repos\BulkyBook\BulkyBookBusiness\obj\Debug\net10.0\ref\BulkyBookBusiness.dll
+D:\VisualStudio\source\repos\BulkyBook\BulkyBookBusiness\obj\Debug\net10.0\BulkyBookBusiness.sourcelink.json
